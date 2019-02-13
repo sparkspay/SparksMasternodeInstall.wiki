@@ -13,10 +13,12 @@ LANG=en_US.UTF-8 is not set as the system language
 * `$ tr -cd '[:alnum:]' < /dev/urandom`
 * Press ctrl + c to exit the test
 * If you only see alpha numeric characters your server is not effected
+
 ### Test case 2
 * `$ localectl`
 * If System Locale is set to anything other than LANG=en_US.UTF-8 your server could be effected
-###Test case 3
+
+### Test case 3
 * sentinel.log has the following error "UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-2: ordinal not in range(128)"
 
 ## Corrective action
