@@ -1,0 +1,24 @@
+# Known issues
+
+## Description
+When using script special characters are used in the RPC USER and RPC Password. The coin deamon will only work with alpha numerical characters.
+
+## Root cause
+LANG=en_US.UTF-8 is not set as the system language  
+
+## Identification of issue 
+ 
+### Test case 1
+* To test if your vps is effected run the following command at the bash prompt
+* `$ tr -cd '[:alnum:]' < /dev/urandom`
+* Press ctrl + c to exit the test
+* If you only see alpha numeric characters your server is not effected
+### Test case 2
+* `$ localectl`
+* If System Locale is set to anything other than LANG=en_US.UTF-8 your server could be effected
+
+## Corrective action
+* Set the locale language to en_US.UTF-8 using the following command
+* `$ localectl set-locale LANG=en_US.UTF-8`
+* After executing the command you will need to disconnect from the shell and reconnect
+* The installer script will now correctly create the RPC user and password
